@@ -4,7 +4,8 @@ import photo from "./nelson.jpg";
 const email = "nelson32709@gmail.com";
 const linkedin = "https://www.linkedin.com/in/nelson-murwariya";
 const phone = "+91-813 061 9949";
-const nav = ["About", "Work", "AI", "Experience", "Skills", "Contact"];
+const medium = "https://medium.com/@nelson32709";
+const nav = ["About", "Work", "AI", "Experience", "Skills", "Awards", "Education", "Contact"];
 
 const stats = [["11+", "years in software"], ["10+", "direct reports"], ["40+", "cross-functional team"], ["1M+", "articles migrated"]];
 
@@ -42,6 +43,11 @@ const ai = [
   ["Recent AI training", "Develop Generative AI Applications: Get Started (IBM, 2026) and Advanced Data Analysis with Generative AI (Microsoft, 2025)."],
 ];
 
+const education = [
+  ["Master of Business Administration", "Dr. A.P.J. Abdul Kalam Technical University, Uttar Pradesh", "2020, First Division"],
+  ["B.Tech", "Sharda University, Greater Noida", "2010 – 2014, 8.07/10"],
+];
+
 const awards = [["Spotlight Award", "Network18, 2026"], ["Trailblazer Award", "Network18, 2025"], ["Digi Champ", "Zee Entertainment, 2021"]];
 
 export default function App() {
@@ -51,7 +57,11 @@ export default function App() {
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } });
     io.observe(grid.current);
-    return () => io.disconnect();
+    const rise = new IntersectionObserver(es => es.forEach(x => {
+      if (x.isIntersecting) { x.target.classList.add("in"); rise.unobserve(x.target); }
+    }));
+    document.querySelectorAll(".stats div, .cards article, .job, .tile").forEach(el => rise.observe(el));
+    return () => { io.disconnect(); rise.disconnect(); };
   }, []);
   return <>
     <header>
@@ -60,6 +70,7 @@ export default function App() {
         <button className="toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
         <nav id="menu" className={open ? "open" : ""}>
           {nav.map(n => <a key={n} href={`#${n.toLowerCase()}`} onClick={() => setOpen(false)}>{n}</a>)}
+          <a href={medium} target="_blank" rel="noreferrer">Blog</a>
         </nav>
       </div>
     </header>
@@ -72,6 +83,7 @@ export default function App() {
           <div className="actions">
             <a className="btn solid" href={`mailto:${email}`}>Email me</a>
             <a className="btn" href={linkedin} target="_blank" rel="noreferrer">View LinkedIn</a>
+            <a className="btn" href={medium} target="_blank" rel="noreferrer">Read my blog</a>
           </div>
         </div>
         <img src={photo} alt="Nelson Murwariya at his desk" width="800" height="800" />
@@ -110,11 +122,17 @@ export default function App() {
             <h3>{k}</h3>
             <ul>{v.split(", ").map((x, i) => <li key={x} style={{ animationDelay: `${i * 70}ms` }}>{x}</li>)}</ul>
           </div>)}</div>
-          <h3>Awards</h3>
-          <ul>{awards.map(([a, w]) => <li key={a}>{a}, {w}</li>)}</ul>
-          <h3>Education</h3>
-          <p>B.Tech, Sharda University, Greater Noida, 2010 – 2014 (8.07/10)</p>
         </div>
+      </div></section>
+
+      <section id="awards"><div className="wrap split">
+        <h2>Awards</h2>
+        <div className="tiles">{awards.map(([a, w]) => <article className="tile" key={a}><h3>{a}</h3><p>{w}</p></article>)}</div>
+      </div></section>
+
+      <section id="education" className="tint"><div className="wrap split">
+        <h2>Education</h2>
+        <div className="tiles">{education.map(([d, u, y]) => <article className="tile" key={d}><h3>{d}</h3><p>{u}</p><strong>{y}</strong></article>)}</div>
       </div></section>
 
       <section id="contact" className="contact"><div className="wrap">
@@ -122,6 +140,7 @@ export default function App() {
         <p>Happy to talk about engineering leadership and platform modernisation.</p>
         <p><a href={`mailto:${email}`}>{email}</a></p>
         <p><a href="tel:+918130619949">{phone}</a></p>
+        <p><a href={medium} target="_blank" rel="noreferrer">medium.com/@nelson32709</a></p>
         <p><a href={linkedin} target="_blank" rel="noreferrer">linkedin.com/in/nelson-murwariya</a></p>
       </div></section>
     </main>

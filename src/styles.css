@@ -11,7 +11,7 @@ p{margin-bottom:12px;color:var(--muted)}
 header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--line)}
 .bar{height:68px;display:flex;align-items:center;justify-content:space-between}
 .brand{font-size:20px;text-decoration:none}
-nav{display:flex;gap:28px}nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--navy);text-decoration:underline}
+nav{display:flex;gap:22px}nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--navy);text-decoration:underline}
 .toggle{display:none;font:600 16px inherit;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
 .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center;padding:56px 0}
 .lead{font-size:20px;margin:20px 0 28px}
@@ -39,10 +39,23 @@ ul{margin:0 0 24px 20px;color:var(--muted)}
 footer{padding:24px 0;color:var(--muted);font-size:15px}
 a:focus-visible,button:focus-visible{outline:3px solid #5b8def;outline-offset:3px}
 @media(max-width:860px){.cards{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:0}}
-@media(max-width:700px){
+@media(max-width:960px){
 .toggle{display:block}
 nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:4px 20px 12px}
 nav.open{display:flex}nav a{padding:12px 0}
+}
+@media(max-width:700px){
 .hero{grid-template-columns:1fr;gap:24px;padding:24px 0 40px}.hero img{order:-1;max-width:360px;margin-inline:auto}
 .stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}section{padding:40px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seen li{animation:none}.skills li{transition:none}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.tile{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:20px}
+.tile strong{color:var(--navy);font-weight:600}
+@media(prefers-reduced-motion:no-preference){
+.hero>div>*,.hero img{animation:rise .7s ease-out backwards}
+.hero .lead{animation-delay:.15s}.hero .actions{animation-delay:.3s}
+.in{animation:rise .6s ease-out backwards}
+.cards article,.tile,.btn{transition:transform .2s,box-shadow .2s}
+.cards article:hover,.tile:hover,.btn:hover{transform:translateY(-4px);box-shadow:0 10px 24px #14213a1f}
+}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
