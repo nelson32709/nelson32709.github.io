@@ -25,7 +25,6 @@ const jobs = [
   ["2021 – 2022", "Senior Software Developer", "Engro Technologies", "Backend and web platform development in PHP: enhancements, integrations and production issues."],
   ["2019 – 2021", "Software Developer", "Zee Entertainment Enterprises", "Enhancements and backend integrations for digital properties and CMS platforms."],
   ["2016 – 2019", "Software Developer", "Fourth Pointer Services", "PHP web applications, backend integrations and platform maintenance."],
-  ["2015 – 2016", "PHP Web Developer", "Suffescom Solutions", "Database-driven PHP applications and integrations."],
 ];
 
 const skills = [
