@@ -1,11 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import photo from "./nelson.jpg";
 
 const email = "nelson32709@gmail.com";
 const linkedin = "https://www.linkedin.com/in/nelson-murwariya";
-const github = "https://github.com/nelson32709";
 const phone = "+91-813 061 9949";
-const nav = ["About", "Work", "Experience", "Skills", "Contact"];
+const nav = ["About", "Work", "AI", "Experience", "Skills", "Contact"];
 
 const stats = [["11+", "years in software"], ["10+", "direct reports"], ["40+", "cross-functional team"], ["1M+", "articles migrated"]];
 
@@ -37,10 +36,23 @@ const skills = [
   ["Reliability and analytics", "Observability, SLIs/SLOs, error budgets, tracing, Power BI, Google Analytics, Tag Manager"],
 ];
 
+const ai = [
+  ["Gemini tagging in the CMS", "Automated article tag generation to improve content discoverability and SEO workflows."],
+  ["Tools I work with", "Google Gemini, Claude, content automation and workflow integration."],
+  ["Recent AI training", "Develop Generative AI Applications: Get Started (IBM, 2026) and Advanced Data Analysis with Generative AI (Microsoft, 2025)."],
+];
+
 const awards = [["Spotlight Award", "Network18, 2026"], ["Trailblazer Award", "Network18, 2025"], ["Digi Champ", "Zee Entertainment, 2021"]];
 
 export default function App() {
   const [open, setOpen] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const grid = useRef(null);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } });
+    io.observe(grid.current);
+    return () => io.disconnect();
+  }, []);
   return <>
     <header>
       <div className="wrap bar">
@@ -60,7 +72,6 @@ export default function App() {
           <div className="actions">
             <a className="btn solid" href={`mailto:${email}`}>Email me</a>
             <a className="btn" href={linkedin} target="_blank" rel="noreferrer">View LinkedIn</a>
-            <a className="btn" href={github} target="_blank" rel="noreferrer">View GitHub</a>
           </div>
         </div>
         <img src={photo} alt="Nelson Murwariya at his desk" width="800" height="800" />
@@ -80,6 +91,11 @@ export default function App() {
         <div className="cards">{work.map(([t, d, r]) => <article key={t}><h3>{t}</h3><p>{d}</p><strong>{r}</strong></article>)}</div>
       </div></section>
 
+      <section id="ai"><div className="wrap split">
+        <h2>AI</h2>
+        <div>{ai.map(([t, d]) => <article className="job" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
+      </div></section>
+
       <section id="experience"><div className="wrap split">
         <h2>Experience</h2>
         <div>{jobs.map(([when, role, co, text]) => <article className="job" key={co}>
@@ -90,7 +106,10 @@ export default function App() {
       <section id="skills" className="tint"><div className="wrap split">
         <h2>Skills</h2>
         <div>
-          <dl className="skills">{skills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <div ref={grid} className={seen ? "skills seen" : "skills"}>{skills.map(([k, v]) => <div key={k}>
+            <h3>{k}</h3>
+            <ul>{v.split(", ").map((x, i) => <li key={x} style={{ animationDelay: `${i * 70}ms` }}>{x}</li>)}</ul>
+          </div>)}</div>
           <h3>Awards</h3>
           <ul>{awards.map(([a, w]) => <li key={a}>{a}, {w}</li>)}</ul>
           <h3>Education</h3>
@@ -103,7 +122,6 @@ export default function App() {
         <p>Happy to talk about engineering leadership and platform modernisation.</p>
         <p><a href={`mailto:${email}`}>{email}</a></p>
         <p><a href="tel:+918130619949">{phone}</a></p>
-        <p><a href={github} target="_blank" rel="noreferrer">github.com/nelson32709</a></p>
         <p><a href={linkedin} target="_blank" rel="noreferrer">linkedin.com/in/nelson-murwariya</a></p>
       </div></section>
     </main>

@@ -28,7 +28,12 @@ section{padding:56px 0}.tint{background:var(--tint)}
 .cards strong{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:var(--navy);font-weight:600;line-height:1.4}
 .job{padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--line)}.job:last-child{border:0;margin:0;padding:0}
 .job span{display:block;color:var(--navy);font-weight:600;margin-bottom:6px}
-.skills{margin-bottom:28px}.skills div{padding:12px 0;border-bottom:1px solid var(--line)}.skills dt{font-weight:600}.skills dd{color:var(--muted)}
+.skills{margin-bottom:28px}.skills>div{margin-bottom:18px}
+.skills ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0}
+.skills li{padding:5px 13px;background:#fff;border:1px solid var(--line);border-radius:20px;color:var(--ink);transition:transform .2s,background .2s,color .2s}
+.skills li:hover{transform:translateY(-3px);background:var(--navy);color:#fff}
+.seen li{animation:pop .45s ease-out backwards}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.9)}}
 ul{margin:0 0 24px 20px;color:var(--muted)}
 .contact{background:var(--ink)}.contact,.contact p{color:#fff}.contact a{overflow-wrap:anywhere}
 footer{padding:24px 0;color:var(--muted);font-size:15px}
@@ -40,4 +45,4 @@ nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column
 nav.open{display:flex}nav a{padding:12px 0}
 .hero{grid-template-columns:1fr;gap:24px;padding:24px 0 40px}.hero img{order:-1;max-width:360px;margin-inline:auto}
 .stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}section{padding:40px 0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seen li{animation:none}.skills li{transition:none}}
