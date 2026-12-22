@@ -1,273 +1,112 @@
-import React, { useEffect, useState } from "react";
-import {
-  ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin, Menu, X,
-  Code2, Users, Layers3, Rocket, BrainCircuit, Database, Cloud, Workflow,
-  ExternalLink, Download, ChevronRight, Sparkles, BriefcaseBusiness, Target
-} from "lucide-react";
+import React, { useState } from "react";
+import photo from "./nelson.jpg";
 
-const profile = {
-  name: "Nelson Murwariya",
-  role: "Engineering Leader · Platform & Backend Engineering",
-  location: "Noida, India",
-  email: "nelson32709@gmail.com",
-  phone: "+91-813 061 9949",
-  linkedin: "https://www.linkedin.com/in/nelson-murwariya",
-  github: "https://github.com/",
-};
+const email = "nelson32709@gmail.com";
+const linkedin = "https://www.linkedin.com/in/nelson-murwariya";
+const github = "https://github.com/nelson32709";
+const phone = "+91-813 061 9949";
+const nav = ["About", "Work", "Experience", "Skills", "Contact"];
 
-const nav = ["Home", "About", "Experience", "Projects", "Skills", "Contact"];
+const stats = [["11+", "years in software"], ["10+", "direct reports"], ["40+", "cross-functional team"], ["1M+", "articles migrated"]];
 
-const experience = [
-  {
-    company: "Network18",
-    role: "Technical Lead",
-    period: "Current",
-    description: "Leading engineering delivery for high-traffic digital publishing platforms, aligning architecture, people and product outcomes.",
-    points: [
-      "Lead and mentor a multi-disciplinary engineering team, with 10+ direct reports and broader cross-functional coordination.",
-      "Drive platform modernization, reliability, performance and delivery across large-scale media properties.",
-      "Partner with product, editorial, QA, DevOps and business stakeholders to translate priorities into executable roadmaps."
-    ]
-  },
-  {
-    company: "Zee Entertainment",
-    role: "Previous Experience",
-    period: "Earlier",
-    description: "Contributed to enterprise media and digital platform engineering in a high-volume content environment.",
-    points: [
-      "Built and maintained web platforms and content workflows.",
-      "Worked across backend development, integrations and production support."
-    ]
-  },
-  {
-    company: "Earlier Career",
-    role: "Software Engineering",
-    period: "Earlier",
-    description: "Progressed through hands-on software engineering roles spanning web development and delivery.",
-    points: [
-      "Experience includes PHP, WordPress, Node.js, Go, APIs, databases and enterprise integrations.",
-      "Built a foundation in practical engineering, troubleshooting and stakeholder collaboration."
-    ]
-  }
+const work = [
+  ["CMS migration at scale", "Led the move of 1M+ articles across 20+ digital portals, and wrote migration scripts into an API-driven architecture.", "Zero downtime, 60% fewer legacy production incidents"],
+  ["Faster editorial workflows", "Optimised CMS code and workflows used to file and publish articles.", "40% better filing efficiency, 20% higher publishing rate"],
+  ["Core Web Vitals", "Tuned LCP, CLS and FID on publishing pages.", "35% improvement in page-experience scores"],
+  ["AI-assisted tagging", "Built automated article tag generation with Google Gemini.", "Better content discoverability and SEO workflow"],
+  ["Account security", "Added Google Authenticator MFA, login profiling and account locking.", "Stronger protection for CMS accounts"],
+  ["Search platform evolution", "Led the move from Solr to Elasticsearch for publishing content.", "Better content discovery, search relevance and scalable indexing"],
+  ["API-first headless CMS", "Explored and developed a Node.js, API-only CMS modelled on headless publishing.", "Decoupled frontend and reusable content services"],
+  ["Reporting with Power BI", "Directed Power BI integration into reporting modules.", "Clearer insight for business teams"],
 ];
 
-const projects = [
-  {
-    number: "01",
-    tag: "PLATFORM MODERNIZATION",
-    title: "Enterprise CMS Modernization",
-    description: "Modernized large-scale publishing platforms supporting more than one million articles, with a focus on stability, performance and editorial productivity.",
-    impact: ["1M+ articles", "Zero-downtime migration", "60% fewer legacy bug incidents"],
-    stack: ["PHP", "WordPress", "Elasticsearch", "Solr", "MySQL"]
-  },
-  {
-    number: "02",
-    tag: "SEARCH & DISCOVERY",
-    title: "Search Platform Evolution",
-    description: "Led the evolution from Solr to Elasticsearch to improve content discovery, search relevance and the platform's ability to scale with publishing needs.",
-    impact: ["Solr → Elasticsearch", "Improved discovery", "Scalable indexing"],
-    stack: ["Elasticsearch", "APIs", "PHP", "Analytics"]
-  },
-  {
-    number: "03",
-    tag: "AI-ASSISTED WORKFLOWS",
-    title: "AI-Powered Editorial Enablement",
-    description: "Introduced Gemini-assisted content tagging and field generation to reduce repetitive editorial work and improve metadata consistency.",
-    impact: ["Automated metadata assistance", "Editorial workflow support", "Human-in-the-loop"],
-    stack: ["Gemini", "APIs", "WordPress", "JavaScript"]
-  },
-  {
-    number: "04",
-    tag: "HEADLESS ARCHITECTURE",
-    title: "API-First Headless CMS",
-    description: "Explored and developed a Node.js-based API-only CMS approach inspired by modern headless publishing architecture.",
-    impact: ["API-first design", "Decoupled frontend", "Reusable content services"],
-    stack: ["Node.js", "REST APIs", "MySQL", "JavaScript"]
-  },
-  {
-    number: "05",
-    tag: "OBSERVABILITY & ANALYTICS",
-    title: "Digital Experience Measurement",
-    description: "Worked across performance and analytics instrumentation to make digital experience quality more measurable and actionable.",
-    impact: ["Core Web Vitals focus", "GA / GTM / GSC", "Power BI reporting"],
-    stack: ["Power BI", "GA", "GTM", "WebTrends", "GSC"]
-  },
-  {
-    number: "06",
-    tag: "SECURITY & ACCESS",
-    title: "Authentication & Access Controls",
-    description: "Implemented stronger login profiling and account lock controls, including Google Authenticator-based verification workflows.",
-    impact: ["Stronger access controls", "Login profiling", "2FA workflow"],
-    stack: ["PHP", "Google Authenticator", "APIs"]
-  }
+const jobs = [
+  ["2022 – Present", "Tech Lead", "Network18 Media & Investments", "Manage 10+ direct reports and coordinate 40+ people across engineering, QA, infrastructure, product and design. Deliver 3–4 concurrent programs a year, interview candidates, mentor engineers and align roadmaps."],
+  ["2021 – 2022", "Senior Software Developer", "Engro Technologies", "Backend and web platform development in PHP: enhancements, integrations and production issues."],
+  ["2019 – 2021", "Software Developer", "Zee Entertainment Enterprises", "Enhancements and backend integrations for digital properties and CMS platforms."],
+  ["2016 – 2019", "Software Developer", "Fourth Pointer Services", "PHP web applications, backend integrations and platform maintenance."],
+  ["2015 – 2016", "PHP Web Developer", "Suffescom Solutions", "Database-driven PHP applications and integrations."],
 ];
 
-const skillGroups = [
-  { title: "Backend & APIs", icon: Code2, skills: ["PHP", "Node.js", "Go", "REST APIs", "Microservices", "WordPress"] },
-  { title: "Data & Search", icon: Database, skills: ["MySQL", "Redis", "Elasticsearch", "Solr", "Data Modeling"] },
-  { title: "Cloud & Delivery", icon: Cloud, skills: ["Cloud Technologies", "CI/CD", "DevOps Collaboration", "Production Delivery"] },
-  { title: "Leadership", icon: Users, skills: ["People Management", "Hiring", "Mentoring", "Roadmaps", "Stakeholder Management"] },
-  { title: "Architecture", icon: Layers3, skills: ["System Design", "Headless CMS", "Scalability", "Performance", "Security"] },
-  { title: "Analytics & AI", icon: BrainCircuit, skills: ["Gemini Integration", "Power BI", "GA", "GTM", "Core Web Vitals"] }
+const skills = [
+  ["Leadership", "People management, hiring, mentoring, performance reviews, roadmaps, Agile/Scrum, stakeholder and vendor management"],
+  ["Languages", "PHP, Node.js, Go, Python, JavaScript"],
+  ["Architecture", "REST and SOAP APIs, microservices concepts, headless CMS, system design, security, performance"],
+  ["Data and search", "MySQL, MariaDB, Redis, Elasticsearch, Solr"],
+  ["Platforms", "WordPress, CodeIgniter, Drupal, Magento, WooCommerce"],
+  ["Reliability and analytics", "Observability, SLIs/SLOs, error budgets, tracing, Power BI, Google Analytics, Tag Manager"],
 ];
 
-function SectionHeading({ eyebrow, title, text }) {
-  return <div className="section-heading reveal">
-    <span className="eyebrow">{eyebrow}</span>
-    <h2>{title}</h2>
-    {text && <p>{text}</p>}
-  </div>;
-}
+const awards = [["Spotlight Award", "Network18, 2026"], ["Trailblazer Award", "Network18, 2025"], ["Digi Champ", "Zee Entertainment, 2021"]];
 
-function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState("Home");
-  const [year] = useState(new Date().getFullYear());
-
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setActive(entry.target.id.charAt(0).toUpperCase() + entry.target.id.slice(1));
-          entry.target.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
-        }
-      });
-    }, { threshold: 0.22 });
-    document.querySelectorAll("section[id]").forEach(section => observer.observe(section));
-    document.querySelectorAll(".reveal").forEach(el => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * .9) el.classList.add("visible");
-    });
-    return () => observer.disconnect();
-  }, []);
-
-  const closeMenu = () => setMenuOpen(false);
-
-  return <div className="site-shell">
-    <div className="ambient ambient-one" /><div className="ambient ambient-two" />
-    <header className="header">
-      <a className="brand" href="#home" onClick={closeMenu}><span className="brand-mark">N</span><span>NELSON<span className="brand-dot">.</span></span></a>
-      <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
-      <nav className={menuOpen ? "nav nav-open" : "nav"}>
-        {nav.map(item => <a key={item} className={active === item ? "nav-link active" : "nav-link"} href={`#${item.toLowerCase()}`} onClick={closeMenu}>{item}</a>)}
-        <a className="nav-cta" href={`mailto:${profile.email}`}>Let's talk <ArrowUpRight size={15} /></a>
-      </nav>
+export default function App() {
+  const [open, setOpen] = useState(false);
+  return <>
+    <header>
+      <div className="wrap bar">
+        <a className="brand" href="#top" onClick={() => setOpen(false)}>Nelson Murwariya</a>
+        <button className="toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
+        <nav id="menu" className={open ? "open" : ""}>
+          {nav.map(n => <a key={n} href={`#${n.toLowerCase()}`} onClick={() => setOpen(false)}>{n}</a>)}
+        </nav>
+      </div>
     </header>
 
-    <main>
-      <section className="hero section-wrap" id="home">
-        <div className="hero-copy">
-          <div className="availability"><span className="pulse" /> ENGINEERING LEADERSHIP · PLATFORM ENGINEERING</div>
-          <h1>Building technology.<br /><span className="gradient-text">Growing people.</span><br />Delivering impact.</h1>
-          <p className="hero-intro">I'm <strong>Nelson Murwariya</strong> — an engineering leader with 11+ years in software development, building scalable digital platforms and leading teams from strategy through delivery.</p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
-            <a className="button button-ghost" href="#contact">Get in touch <ChevronRight size={17} /></a>
-          </div>
-          <div className="hero-socials">
-            <a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn</a>
-            <a href={profile.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a>
-            <span><MapPin size={16} /> {profile.location}</span>
+    <main id="top">
+      <div className="wrap hero">
+        <div>
+          <h1>Engineering leader for platforms that have to stay up</h1>
+          <p className="lead">I lead teams at Network18 building and modernising high-traffic publishing platforms, with 11+ years in software and 4+ years leading engineers.</p>
+          <div className="actions">
+            <a className="btn solid" href={`mailto:${email}`}>Email me</a>
+            <a className="btn" href={linkedin} target="_blank" rel="noreferrer">View LinkedIn</a>
+            <a className="btn" href={github} target="_blank" rel="noreferrer">View GitHub</a>
           </div>
         </div>
-        <div className="hero-visual" aria-label="Abstract technology illustration">
-          <div className="orbit orbit-a" /><div className="orbit orbit-b" /><div className="orbit orbit-c" />
-          <div className="visual-core"><span className="core-glow" /><Code2 size={58} strokeWidth={1.2} /></div>
-          <div className="float-card card-top"><span className="float-icon purple"><Users size={17} /></span><div><b>People first</b><small>Leadership & growth</small></div></div>
-          <div className="float-card card-bottom"><span className="float-icon cyan"><Workflow size={17} /></span><div><b>Systems thinker</b><small>Scale · Reliability · Impact</small></div></div>
-          <div className="tech-chip chip-one">PHP</div><div className="tech-chip chip-two">Go</div><div className="tech-chip chip-three">Node.js</div>
-          <div className="visual-caption">ENGINEERING <span>×</span> LEADERSHIP</div>
-        </div>
-        <a className="scroll-cue" href="#about"><span className="scroll-line" /> SCROLL TO EXPLORE <ArrowDown size={13} /></a>
-      </section>
+        <img src={photo} alt="Nelson Murwariya at his desk" width="800" height="800" />
+      </div>
+      <dl className="wrap stats">{stats.map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}</dl>
 
-      <section className="metrics section-wrap" aria-label="Career highlights">
-        <div className="metric reveal"><strong>11<span>+</span></strong><small>Years in technology</small></div>
-        <div className="metric reveal"><strong>4<span>+</span></strong><small>Years leading teams</small></div>
-        <div className="metric reveal"><strong>40<span>+</span></strong><small>Team scale & collaboration</small></div>
-        <div className="metric reveal"><strong>1M<span>+</span></strong><small>Articles on migrated platforms</small></div>
-      </section>
-
-      <section className="section-wrap section-block" id="about">
-        <SectionHeading eyebrow="01 / ABOUT ME" title="Engineering with a wider lens." text="I connect technical depth with people leadership and business outcomes." />
-        <div className="about-grid">
-          <div className="about-main reveal">
-            <p className="large-copy">Great engineering is more than shipping code. It's about <span className="gradient-text">building resilient systems, enabling teams</span> and making complex technology work reliably at scale.</p>
-            <p>Across media and technology environments, I've worked on content platforms, backend systems, search, integrations and performance. My journey has evolved from hands-on PHP and WordPress engineering into broader technical leadership across PHP, Node.js and Go ecosystems.</p>
-            <p>I enjoy turning ambiguous problems into clear plans — balancing architecture, delivery, operational quality and the growth of the people doing the work.</p>
-          </div>
-          <div className="leadership-card reveal">
-            <div className="card-icon"><Target size={22} /></div>
-            <h3>How I lead</h3>
-            <div className="principle"><span>01</span><div><b>Clarity over complexity</b><small>Make goals, ownership and trade-offs visible.</small></div></div>
-            <div className="principle"><span>02</span><div><b>People enable performance</b><small>Coach, empower and create room to grow.</small></div></div>
-            <div className="principle"><span>03</span><div><b>Quality is a team habit</b><small>Build reliability and learning into delivery.</small></div></div>
-          </div>
+      <section id="about"><div className="wrap split">
+        <h2>About</h2>
+        <div>
+          <p>I’m an engineering manager and backend engineer based in Noida. I started as a PHP developer and now look after architecture, delivery and people together.</p>
+          <p>My teams have supported work for News18, Moneycontrol, Firstpost, Forbes India, Zee News, WION and 91mobiles.</p>
         </div>
-      </section>
+      </div></section>
 
-      <section className="section-wrap section-block" id="experience">
-        <SectionHeading eyebrow="02 / EXPERIENCE" title="The journey so far." text="A career built across engineering execution, platform ownership and team leadership." />
-        <div className="timeline">
-          {experience.map((item, i) => <article className="timeline-item reveal" key={item.company}>
-            <div className="timeline-marker"><span>{String(i + 1).padStart(2, "0")}</span></div>
-            <div className="timeline-content">
-              <div className="timeline-top"><div><h3>{item.company}</h3><h4>{item.role}</h4></div><span className="period">{item.period}</span></div>
-              <p>{item.description}</p>
-              <ul>{item.points.map(point => <li key={point}>{point}</li>)}</ul>
-            </div>
-          </article>)}
-        </div>
-        <p className="note reveal">Experience descriptions are intentionally concise. Add exact employment dates, titles and earlier company names before publishing if you want a fully verified career timeline.</p>
-      </section>
+      <section id="work" className="tint"><div className="wrap">
+        <h2>Selected work</h2>
+        <div className="cards">{work.map(([t, d, r]) => <article key={t}><h3>{t}</h3><p>{d}</p><strong>{r}</strong></article>)}</div>
+      </div></section>
 
-      <section className="section-wrap section-block" id="projects">
-        <SectionHeading eyebrow="03 / SELECTED WORK" title="Turning complex challenges into outcomes." text="A selection of platform, search, AI and digital experience initiatives." />
-        <div className="project-grid">
-          {projects.map(project => <article className="project-card reveal" key={project.number}>
-            <div className="project-top"><span className="project-number">{project.number}</span><span className="project-tag">{project.tag}</span><ArrowUpRight size={18} /></div>
-            <h3>{project.title}</h3><p>{project.description}</p>
-            <div className="impact-list">{project.impact.map(item => <span key={item}><Sparkles size={12} />{item}</span>)}</div>
-            <div className="stack-list">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
-          </article>)}
-        </div>
-      </section>
+      <section id="experience"><div className="wrap split">
+        <h2>Experience</h2>
+        <div>{jobs.map(([when, role, co, text]) => <article className="job" key={co}>
+          <h3>{role}, {co}</h3><span>{when}</span><p>{text}</p>
+        </article>)}</div>
+      </div></section>
 
-      <section className="section-wrap section-block" id="skills">
-        <SectionHeading eyebrow="04 / CAPABILITIES" title="A broad engineering toolkit." text="Technical foundations combined with the operating skills needed to lead delivery." />
-        <div className="skills-grid">
-          {skillGroups.map(group => <article className="skill-card reveal" key={group.title}>
-            <div className="skill-title"><span><group.icon size={19} /></span><h3>{group.title}</h3></div>
-            <div className="skill-tags">{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div>
-          </article>)}
+      <section id="skills" className="tint"><div className="wrap split">
+        <h2>Skills</h2>
+        <div>
+          <dl className="skills">{skills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <h3>Awards</h3>
+          <ul>{awards.map(([a, w]) => <li key={a}>{a}, {w}</li>)}</ul>
+          <h3>Education</h3>
+          <p>B.Tech, Sharda University, Greater Noida, 2010 – 2014 (8.07/10)</p>
         </div>
-      </section>
+      </div></section>
 
-      <section className="section-wrap callout-section">
-        <div className="callout reveal">
-          <div className="callout-orb" /><span className="eyebrow">WHAT'S NEXT</span>
-          <h2>Let's build what's<br /><span className="gradient-text">next, together.</span></h2>
-          <p>I'm interested in meaningful engineering leadership challenges — scaling teams, modernizing platforms and delivering products that matter.</p>
-          <a className="button button-primary" href={`mailto:${profile.email}`}>Start a conversation <ArrowUpRight size={17} /></a>
-        </div>
-      </section>
-
-      <section className="section-wrap section-block contact-section" id="contact">
-        <SectionHeading eyebrow="05 / CONTACT" title="Have a challenge in mind?" text="I'd be glad to connect about engineering leadership, platform modernization or technology delivery." />
-        <div className="contact-grid">
-          <a className="contact-card reveal" href={`mailto:${profile.email}`}><span className="contact-icon"><Mail /></span><small>EMAIL</small><b>{profile.email}</b><ArrowUpRight className="contact-arrow" /></a>
-          <a className="contact-card reveal" href={profile.linkedin} target="_blank" rel="noreferrer"><span className="contact-icon"><Linkedin /></span><small>LINKEDIN</small><b>Connect professionally</b><ArrowUpRight className="contact-arrow" /></a>
-          <div className="contact-card reveal"><span className="contact-icon"><MapPin /></span><small>LOCATION</small><b>{profile.location}</b><span className="contact-arrow"><BriefcaseBusiness /></span></div>
-        </div>
-      </section>
+      <section id="contact" className="contact"><div className="wrap">
+        <h2>Get in touch</h2>
+        <p>Happy to talk about engineering leadership and platform modernisation.</p>
+        <p><a href={`mailto:${email}`}>{email}</a></p>
+        <p><a href="tel:+918130619949">{phone}</a></p>
+        <p><a href={github} target="_blank" rel="noreferrer">github.com/nelson32709</a></p>
+        <p><a href={linkedin} target="_blank" rel="noreferrer">linkedin.com/in/nelson-murwariya</a></p>
+      </div></section>
     </main>
-
-    <footer className="footer section-wrap">
-      <a className="brand" href="#home"><span className="brand-mark">N</span><span>NELSON<span className="brand-dot">.</span></span></a>
-      <span>Designed to communicate engineering leadership.</span>
-      <span>© {year} Nelson Murwariya</span>
-    </footer>
-  </div>;
+    <footer className="wrap">© {new Date().getFullYear()} Nelson Murwariya, Noida, India</footer>
+  </>;
 }
-
-export default App;
