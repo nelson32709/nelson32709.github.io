@@ -50,6 +50,22 @@ const education = [
 
 const awards = [["Spotlight Award", "Network18, 2026"], ["Trailblazer Award", "Network18, 2025"], ["Digi Champ", "Zee Entertainment, 2021"]];
 
+const roles = ["Engineering Manager", "Platform Engineer", "Backend Developer", "Team Mentor"];
+const orbit = ["PHP", "Node", "Go", "Redis", "MySQL", "AI", "API", "WP"];
+
+function Typing() {
+  const [[i, n, back], set] = useState([0, 0, false]);
+  useEffect(() => {
+    const word = roles[i];
+    const full = !back && n === word.length, empty = back && n === 0;
+    const t = setTimeout(() => set(
+      full ? [i, n, true] : empty ? [(i + 1) % roles.length, 0, false] : [i, n + (back ? -1 : 1), back]
+    ), full ? 1400 : back ? 40 : 90);
+    return () => clearTimeout(t);
+  }, [i, n, back]);
+  return <p className="typing" aria-label={roles.join(", ")}><span aria-hidden="true">{roles[i].slice(0, n)}</span></p>;
+}
+
 export default function App() {
   const [open, setOpen] = useState(false);
   const [seen, setSeen] = useState(false);
@@ -78,15 +94,19 @@ export default function App() {
     <main id="top">
       <div className="wrap hero">
         <div>
-          <h1>Engineering leader for platforms that have to stay up</h1>
-          <p className="lead">I lead teams at Network18 building and modernising high-traffic publishing platforms, with 11+ years in software and 4+ years leading engineers.</p>
+          <h1>Hi, I’m <span className="name">Nelson Murwariya</span></h1>
+          <Typing />
+          <p className="lead">I’m an engineering leader for platforms that have to stay up. I lead teams at Network18 building and modernising high-traffic publishing platforms, with 11+ years in software and 4+ years leading engineers.</p>
           <div className="actions">
             <a className="btn solid" href={`mailto:${email}`}>Email me</a>
             <a className="btn" href={linkedin} target="_blank" rel="noreferrer">View LinkedIn</a>
             <a className="btn" href={medium} target="_blank" rel="noreferrer">Read my blog</a>
           </div>
         </div>
-        <img src={photo} alt="Nelson Murwariya at his desk" width="800" height="800" />
+        <div className="stage">
+          <img src={photo} alt="Nelson Murwariya at his desk" width="800" height="800" />
+          <ul aria-hidden="true">{orbit.map((t, i) => <li key={t} style={{ "--a": `${i * 45}deg` }}><span>{t}</span></li>)}</ul>
+        </div>
       </div>
       <dl className="wrap stats">{stats.map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}</dl>
 
