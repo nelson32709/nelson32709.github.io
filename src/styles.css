@@ -15,15 +15,13 @@ nav{display:flex;gap:22px}nav a{text-decoration:none;color:var(--muted)}nav a:ho
 .toggle{display:none;font:600 16px inherit;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
 .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center;padding:56px 0}
 .lead{font-size:20px;margin:20px 0 28px}
-.name{background:linear-gradient(90deg,#d6337c,#7b2ff7,#1f6feb,#d6337c);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.typing{font-size:26px;font-weight:600;color:var(--navy);margin:12px 0 0;min-height:1.65em}
-.typing span{border-right:2px solid;padding-right:3px}
-.stage{container-type:inline-size;position:relative;width:min(436px,100%);aspect-ratio:1;margin-inline:auto;display:grid;place-items:center}
-.stage::before{content:"";position:absolute;inset:34px;border-radius:50%;background:conic-gradient(#d6337c,#7b2ff7,#22b8d6,#d6337c);filter:drop-shadow(0 0 24px #7b2ff788)}
-.stage img{position:relative;width:calc(100% - 80px);height:auto;border-radius:50%}
-.stage ul{position:absolute;inset:0;margin:0;list-style:none}
-.stage li{position:absolute;top:50%;left:50%;width:50px;height:50px;margin:-25px;transform:rotate(var(--a)) translateY(calc(28px - 50cqw)) rotate(calc(var(--a)*-1))}
-.stage li span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;box-shadow:0 4px 14px #14213a33;font-size:13px;font-weight:600;color:var(--navy)}
+.role{font-size:24px;font-weight:600;color:var(--navy);margin:12px 0 0}
+.portrait{width:min(420px,100%);margin-inline:auto}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:20px;box-shadow:0 20px 45px #14213a26}
+.proof{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:-36px -16px 0;padding:0 4px}
+.proof p{margin:0;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px #14213a1f;font-size:15px;line-height:1.4}
+.proof strong{display:block;font-size:21px;color:var(--navy)}
+.platforms{padding:20px 0;border-top:1px solid var(--line);margin-bottom:0}.platforms strong{color:var(--ink)}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .btn{padding:11px 22px;border:1px solid var(--navy);border-radius:6px;text-decoration:none;font-weight:600;color:var(--navy)}
 .btn.solid{background:var(--navy);color:#fff}
@@ -53,28 +51,17 @@ nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column
 nav.open{display:flex}nav a{padding:12px 0}
 }
 @media(max-width:700px){
-.hero{grid-template-columns:1fr;gap:24px;padding:24px 0 40px}.stage{order:-1}
+.hero{grid-template-columns:1fr;gap:24px;padding:24px 0 40px}.portrait{order:-1;width:min(360px,100%)}.proof{margin-inline:-4px}
 .stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}section{padding:40px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seen li{animation:none}.skills li{transition:none}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .tile{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:20px}
 .tile strong{color:var(--navy);font-weight:600}
 @media(prefers-reduced-motion:no-preference){
-.hero>div:first-child>*,.stage{animation:rise .7s ease-out backwards}
+.hero>div:first-child>*,.portrait{animation:rise .7s ease-out backwards}
 .hero .lead{animation-delay:.15s}.hero .actions{animation-delay:.3s}
 .in{animation:rise .6s ease-out backwards}
-.cards article,.tile,.btn{transition:transform .2s,box-shadow .2s}
-.cards article:hover,.tile:hover,.btn:hover{transform:translateY(-4px);box-shadow:0 10px 24px #14213a1f}
+.cards article,.tile,.btn,.proof p{transition:transform .2s,box-shadow .2s}
+.cards article:hover,.tile:hover,.btn:hover,.proof p:hover{transform:translateY(-4px);box-shadow:0 10px 24px #14213a1f}
 }
-@media(prefers-reduced-motion:no-preference){
-.name{animation:shine 6s linear infinite!important}
-.typing span{animation:blink 1s step-end infinite}
-.stage::before{animation:spin 8s linear infinite}
-.stage li span{animation:float 3s ease-in-out infinite alternate}
-.stage li:nth-child(even) span{animation-delay:-1.5s}
-}
-@keyframes shine{to{background-position:300%}}
-@keyframes blink{50%{border-color:transparent}}
-@keyframes spin{to{transform:rotate(1turn)}}
-@keyframes float{from{translate:0 -6px}to{translate:0 6px}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}

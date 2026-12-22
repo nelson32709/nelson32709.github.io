@@ -50,20 +50,22 @@ const education = [
 
 const awards = [["Spotlight Award", "Network18, 2026"], ["Trailblazer Award", "Network18, 2025"], ["Digi Champ", "Zee Entertainment, 2021"]];
 
-const roles = ["Engineering Manager", "Platform Engineer", "Backend Developer", "Team Mentor"];
-const orbit = ["PHP", "Node", "Go", "Redis", "MySQL", "AI", "API", "WP"];
-
-function Typing() {
-  const [[i, n, back], set] = useState([0, 0, false]);
+function Count({ value }) {
+  const end = parseInt(value, 10), suffix = value.replace(/^\d+/, "");
+  const [n, setN] = useState(end);
   useEffect(() => {
-    const word = roles[i];
-    const full = !back && n === word.length, empty = back && n === 0;
-    const t = setTimeout(() => set(
-      full ? [i, n, true] : empty ? [(i + 1) % roles.length, 0, false] : [i, n + (back ? -1 : 1), back]
-    ), full ? 1400 : back ? 40 : 90);
-    return () => clearTimeout(t);
-  }, [i, n, back]);
-  return <p className="typing" aria-label={roles.join(", ")}><span aria-hidden="true">{roles[i].slice(0, n)}</span></p>;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame, start;
+    const tick = t => {
+      start ??= t;
+      const k = Math.min((t - start) / 1200, 1);
+      setN(Math.round(end * k));
+      if (k < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [end]);
+  return <>{n}{suffix}</>;
 }
 
 export default function App() {
@@ -94,27 +96,30 @@ export default function App() {
     <main id="top">
       <div className="wrap hero">
         <div>
-          <h1>Hi, I’m <span className="name">Nelson Murwariya</span></h1>
-          <Typing />
-          <p className="lead">I’m an engineering leader for platforms that have to stay up. I lead teams at Network18 building and modernising high-traffic publishing platforms, with 11+ years in software and 4+ years leading engineers.</p>
+          <h1>Nelson Murwariya</h1>
+          <p className="role">Engineering Manager, Platform &amp; Backend</p>
+          <p className="lead">I lead teams at Network18 building and modernising high-traffic publishing platforms, with 11+ years in software and 4+ years leading engineers.</p>
           <div className="actions">
             <a className="btn solid" href={`mailto:${email}`}>Email me</a>
             <a className="btn" href={linkedin} target="_blank" rel="noreferrer">View LinkedIn</a>
             <a className="btn" href={medium} target="_blank" rel="noreferrer">Read my blog</a>
           </div>
         </div>
-        <div className="stage">
+        <div className="portrait">
           <img src={photo} alt="Nelson Murwariya at his desk" width="800" height="800" />
-          <ul aria-hidden="true">{orbit.map((t, i) => <li key={t} style={{ "--a": `${i * 45}deg` }}><span>{t}</span></li>)}</ul>
+          <div className="proof">
+            <p><strong>1M+ articles</strong>migrated with zero downtime</p>
+            <p><strong>60% fewer</strong>legacy production incidents</p>
+          </div>
         </div>
       </div>
-      <dl className="wrap stats">{stats.map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}</dl>
+      <p className="wrap platforms">Platforms my work has supported: <strong>News18, Moneycontrol, Firstpost, Forbes India, Zee News, WION, 91mobiles</strong></p>
+      <dl className="wrap stats">{stats.map(([n, l]) => <div key={l}><dt><Count value={n} /></dt><dd>{l}</dd></div>)}</dl>
 
       <section id="about"><div className="wrap split">
         <h2>About</h2>
         <div>
           <p>I’m an engineering manager and backend engineer based in Noida. I started as a PHP developer and now look after architecture, delivery and people together.</p>
-          <p>My teams have supported work for News18, Moneycontrol, Firstpost, Forbes India, Zee News, WION and 91mobiles.</p>
         </div>
       </div></section>
 
